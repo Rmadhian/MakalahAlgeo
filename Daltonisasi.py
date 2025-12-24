@@ -28,10 +28,6 @@ m_error_shift = np.array([
     [0.7, 0.0, 1.0]   
 ])
 
-# ==========================================
-# FUNGSI UTILITAS ALJABAR LINEAR
-# ==========================================
-
 def preprocess_image(image_path):
     try:
         img = Image.open(image_path).convert('RGB')
@@ -61,10 +57,6 @@ def gamma_correction(img_array, decode=True):
         
     return img_array
 
-# ==========================================
-# LOGIKA UTAMA (SIMULASI & DALTONISASI)
-# ==========================================
-
 def simulate_view(img_array, type='protan'):
     linear_img = gamma_correction(img_array.copy(), decode=True)
     
@@ -90,10 +82,6 @@ def daltonize(original_img, type='protan'):
     final_img = original_img + correction
     
     return np.clip(final_img, 0, 1)
-
-# ==========================================
-# EKSEKUSI PROGRAM
-# ==========================================
 
 if __name__ == "__main__":
     filename = 'test.jpg' 
